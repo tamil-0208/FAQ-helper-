@@ -1,7 +1,9 @@
+from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request
 
 from service import answer_question
 
+load_dotenv()
 app = Flask(__name__)
 
 

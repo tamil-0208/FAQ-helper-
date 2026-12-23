@@ -1,3 +1,4 @@
+from ai import ask_model
 from faq import load_sections, search
 
 MAX_LENGTH = 300
@@ -19,4 +20,8 @@ def answer_question(question):
     section = search(question, sections)
     if section is None:
         return reply(True, UNKNOWN, "unknown")
-    return reply(True, section["text"], "faq", section["title"])
+
+    text = ask_model(question, section)
+    if text is None:
+        return reply(True, section["text"], "faq", section["title"])
+    return reply(True, text, "ai", section["title"])
